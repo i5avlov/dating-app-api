@@ -35,15 +35,17 @@ module.exports = {
         }
 
         const paginatedUsers = await pagination.getPaginated(usersQuery, usersCount, pageNumber, usersPerPageCount); 
-        // Awaits paginated users query 
-        // paginatedUsers.onPageElements = await paginatedUsers.onPageElements; 
-        paginatedUsers.onPageElements = await paginatedUsers.onPageElements; 
-        // paginatedUsers.onPageElements.forEach(element => {
-        //     element.age = element.getAge() ; 
-        // }); 
 
         return paginatedUsers; 
         
+    }, 
+
+    getProfile: (userId) => { 
+        return User
+            .findById(userId) 
+            .select('_id username description imageUrl interests gender city likesUsers') 
+            .populate('likesUsers'); 
+
     }, 
 
     getUserIdByEmail: async (email) => { 
