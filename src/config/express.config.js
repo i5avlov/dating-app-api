@@ -1,6 +1,7 @@
 const express = require('express'); 
 const authMiddleware = require('../middlewares/auth.middleware');
-const cookieParser = require('cookie-parser');
+const cookieParser = require('cookie-parser'); 
+const cors = require('cors'); 
 
 module.exports = { 
     config: (app) => { 
@@ -9,6 +10,7 @@ module.exports = {
         app.use(cookieParser()); 
         app.use(authMiddleware.auth()); 
         app.use(express.urlencoded()); 
+        app.use(cors()); 
     }
 
 }; 
