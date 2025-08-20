@@ -8,15 +8,9 @@ module.exports = {
         const pagesCount = Math.ceil(elementsCount / perPageCount); 
 
         // <Number of elements to skip> = <Pages before> * <Number of elements on page> 
-        let onPageElements = elementsQuery 
+        let onPageElements = await elementsQuery 
             .skip(pagesToSkip * perPageCount)
             .limit(perPageCount); 
-
-        // if (populatePaths) { 
-        //     onPageElements = onPageElements.populate(populatePaths); 
-        // } 
-
-        // onPageElements = onPageElements.lean(); 
 
         // Returns an object with pagination data 
         return { 
