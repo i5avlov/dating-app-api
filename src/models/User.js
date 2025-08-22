@@ -2,7 +2,8 @@ const { Schema, model, Types } = require('mongoose');
 const bcrypt = require('bcrypt'); 
 
 const userSchema = new Schema({
-    username: String, 
+    firstName: String, 
+    lastName: String, 
     email: String, 
     imageUrl: String, 
     description: String, 
