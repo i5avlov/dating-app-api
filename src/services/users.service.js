@@ -22,8 +22,10 @@ module.exports = {
             ? Number(usersPerPageCount) 
             : PAGINATION.USERS_PER_PAGE_COUNT; 
 
-        let usersQuery = filterUsers(filter); 
-        let usersCount = await filterUsers(filter).countDocuments(); 
+        let usersQuery = filterUsers(filter)
+            .select('_id firstName lastName description imageUrl dateOfBirth city gender'); 
+        let usersCount = await filterUsers(filter)
+            .countDocuments(); 
 
         if (userId) {
             // Query of all users except current user 
