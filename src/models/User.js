@@ -7,6 +7,8 @@ const userSchema = new Schema({
     email: String, 
     imageUrl: String, 
     description: String, 
+    interests: String, 
+    lookingFor: String, 
     gender: String, 
     dateOfBirth: Date, 
     city: String, 
