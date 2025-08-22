@@ -8,13 +8,13 @@ module.exports = {
         const pagesCount = Math.ceil(elementsCount / perPageCount); 
 
         // <Number of elements to skip> = <Pages before> * <Number of elements on page> 
-        let onPageElements = await elementsQuery 
+        let elements = await elementsQuery 
             .skip(pagesToSkip * perPageCount)
             .limit(perPageCount); 
 
         // Returns an object with pagination data 
         return { 
-            onPageElements, 
+            elements, 
             pageNumber, 
             perPageCount, 
             pagesCount, 
