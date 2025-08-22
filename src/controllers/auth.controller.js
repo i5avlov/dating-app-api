@@ -10,12 +10,6 @@ const registerValidator = require('../validators/register.validator');
 const cookieParser = require('cookie-parser'); 
 
 authController
-    .get('/register', guards.isGuest(), async (req, res) => { 
-        const genders = await gendersService.getAll(); 
-        const cities = await citiesService.getAll(); 
-
-        res.render('auth/register', { genders, cities }); 
-    }) 
     .post('/register', guards.isGuest(), registerValidator.validation(), async (req, res) => { 
         const registerData = req.body; 
         const errors = registerValidator.validate(req); 
@@ -25,25 +19,18 @@ authController
                 throw errors; 
             } 
 
-            const token = await authService.register(registerData); 
-            res.cookie(TOKEN.AUTH_COOKIE_NAME, token); 
-            res.redirect('/'); 
+            const userAuth = await authService.register(registerData); 
+            res.json(userAuth); 
         } catch (err) { 
-            const genders = await gendersService.getAll(); 
-            const cities = await citiesService.getAll(); 
-
-            // console.log(err); 
-
-            return res.render('auth/register', { registerData, genders, cities, errors: normalize(err) }); 
+            console.log(err); 
+            res.send(401).end('Register failed'); 
         } 
         
     }); 
 
 authController
-    .get('/login', guards.isGuest(), (req, res) => { 
-        res.render('auth/login'); 
-    }) 
-    .post('/login', guards.isGuest(), loginValidator.validation(), async (req, res) => { 
+    .post('/login', guards.isGuest(), loginValidator.validation, async (req, res) => { 
+
         const loginData = req.body; 
         const errors = loginValidator.validate(req); 
             
@@ -52,19 +39,18 @@ authController
                 throw errors; 
             } 
 
-            const token = await authService.login(loginData); 
-            res.cookie(TOKEN.AUTH_COOKIE_NAME, token); 
-            res.redirect('/'); 
+            const userAuth = await authService.login(loginData); 
+            res.json(userAuth); 
         } catch (err) { 
-            return res.render('auth/login', { loginData, errors: normalize(err) }); 
+            console.log(err); 
+            res.send(401).end('Login failed'); 
         } 
         
     }); 
 
 authController
     .post('/logout', guards.isAuth(), (req, res) => { 
-        res.clearCookie(TOKEN.AUTH_COOKIE_NAME); 
-        res.redirect('/'); 
+        res.json({ ok: true }); 
     });
 
 module.exports = authController; 
