@@ -45,7 +45,7 @@ module.exports = {
     getProfile: (userId) => { 
         return User
             .findById(userId) 
-            .select('_id username description imageUrl interests gender city likesUsers') 
+            .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city likesUsers') 
             .populate('likesUsers'); 
 
     }, 
