@@ -18,6 +18,10 @@ const userSchema = new Schema({
     }] 
 }); 
 
+userSchema.virtual('userName').get(function() {
+    return `${this.firstName} ${this.lastName}`; 
+}); 
+
 userSchema.virtual('age').get(function() {
     const now = new Date(Date.now()); 
     const birthdate = new Date(this.dateOfBirth); 
