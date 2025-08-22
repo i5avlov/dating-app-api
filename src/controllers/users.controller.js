@@ -12,64 +12,52 @@ usersController
         let query = req.query;  
         const { pageNumber, usersPerPageCount, ...filter } = req.query; 
 
-        const genders = await gendersService.getAll(); 
-        const cities = await citiesService.getAll(); 
-
         let paginationData = await usersService.getPaginated(userId, query); 
 
-        res.render('users/index', { paginationData, filter, genders, cities }); 
-    }) 
-    .post('/', async (req, res) => { 
-        let { usersPerPageCount } = req.body; 
-        // let paginationData = await usersService.getPaginated(1, usersPerPageCount); 
-
-        res.redirect(`/users?pageNumber=1&usersPerPageCount=${usersPerPageCount}`); 
+        res.json(paginationData); 
     }); 
 
 usersController 
-    .get('/:userId/profile', guards.isAuth(), async (req, res) => { 
+    .get('/:userId/profile', async (req, res) => { 
         const userId = req.params.userId; 
-        // const userId = req.user.id; 
-        const userData = await usersService.getById(userId)
-            .populate('likesUsers');  
-        // userData.age = userData.getAge(); 
+        const userData = await usersService.getProfile(userId);  
 
-        res.render('users/profile', { userData }); 
+        res.json(userData); 
     }); 
 
-usersController 
-    .get('/edit', guards.isAuth(), async (req, res) => { 
-        const userId = req.user.id; 
-        const updateData = await usersService.getById(userId);  
+// usersController 
+//     .get('/edit', async (req, res) => { 
+//         const userId = req.user.id; 
+//         const updateData = await usersService.getById(userId);  
 
-        const genders = await gendersService.getAll(); 
-        const cities = await citiesService.getAll(); 
+//         const genders = await gendersService.getAll(); 
+//         const cities = await citiesService.getAll(); 
 
-        res.render('users/edit', { updateData, genders, cities }); 
-    }) 
-    .post('/edit', guards.isAuth(), async (req, res) => { 
-        const userId = req.user.id; 
-        const updateData = req.body; 
+//         res.json({ updateData, genders, cities }); 
+//     }) 
+//     .post('/edit', async (req, res) => { 
+//         const userId = req.user.id; 
+//         const updateData = req.body; 
 
-        try { 
-            const updateSuccess = await usersService.update(userId, updateData); 
-            res.redirect(`/users/${userId}/profile`); 
-        } catch (err) { 
-            res.render('users/edit', { updateData, errors: errorUtils.normalize(err) }); 
-        }
+//         try { 
+//             const updateSuccess = await usersService.update(userId, updateData); 
+//             res.redirect(`/users/${userId}/profile`); 
+//         } catch (err) { 
+//             res.render('users/edit', { updateData, errors: errorUtils.normalize(err) }); 
+//         }
 
         
-    });
+//     });
 
-usersController
-    .post('/like', guards.isAuth(), async (req, res) => { 
-        const userId = req.user.id; 
-        const otherUserId = req.body['user-id']; 
+// usersController
+//     .post('/like', async (req, res) => { 
+//         const userId = req.user.id; 
+//         const otherUserId = req.body['user-id']; 
 
-        await usersService.toggleLike(userId, otherUserId); 
+//         await usersService.toggleLike(userId, otherUserId); 
 
-        res.sendStatus(USER_LIKE_POST_RESPONSE_CODE); 
+//         res.sendStatus(USER_LIKE_POST_RESPONSE_CODE); 
         
-    }); 
+//     }); 
 
 module.exports = usersController; 
