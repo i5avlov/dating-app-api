@@ -22,5 +22,11 @@ module.exports = {
         const token = jwt.sign(payload, TOKEN.SECRET_KEY); 
     
         return token; 
+    }, 
+
+    verifyToken: (token) => { 
+        const user = jwt.verify(token, TOKEN.SECRET_KEY); 
+        return user; 
+
     }
 }; 
