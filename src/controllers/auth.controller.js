@@ -29,7 +29,7 @@ authController
     }); 
 
 authController
-    .post('/login', guards.isGuest(), loginValidator.validation, async (req, res) => { 
+    .post('/login', guards.isGuest(), loginValidator.validation(), async (req, res) => { 
 
         const loginData = req.body; 
         const errors = loginValidator.validate(req); 
