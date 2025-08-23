@@ -3,7 +3,7 @@ const userUtils = require('../utils/user.utils');
 module.exports = { 
     auth: () => { 
         return (req, res, next) => { 
-            const token = req.cookies[TOKEN.AUTH_COOKIE_NAME]; 
+            const token = req.header('authorization'); 
 
             // No token 
             if (token === undefined) { 
