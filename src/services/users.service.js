@@ -4,7 +4,6 @@ const { PAGINATION } = require('../constants/users.constants');
 const citiesService = require('./cities.service');
 const gendersService = require('./genders.service');
 const ValidationError = require('../errors/ValidationError'); 
-const userUtils = require('../utils/user.utils'); 
 
 module.exports = { 
     getAll: () => { 
@@ -45,8 +44,7 @@ module.exports = {
     getProfile: (userId) => { 
         return User
             .findById(userId) 
-            .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city likesUsers') 
-            .populate('likesUsers'); 
+            .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city likesUsers'); 
 
     }, 
 
@@ -71,18 +69,6 @@ module.exports = {
         return User.findById(userId); 
     }, 
 
-    // getById: async (userId) => { 
-    //     let user = await User.findById(userId); 
-    //     user.age = user.getAge(); 
-
-    //     return user; 
-    // }, 
-
-    // details: (userId) => { 
-    //     return User.findById(userId).populate
-
-    // }, 
-
     update: async (userId, updateData) => { 
         const { username, imageUrl, description, dateOfBirth, gender, city } = updateData; 
 
@@ -103,19 +89,6 @@ module.exports = {
         }); 
 
     }, 
-
-    getLikedUsers: (userId) => { 
-        return User.findById(userId) 
-            .select('likesUsers')
-            .populate('likesUsers')
-            .select('id username email'); 
-    }, 
-
-    getLikedByUsers: (userId) => { 
-        return User.find({ likesUsers: { $all: [ userId ] } })
-            .select('id username email'); 
-
-    }
     
 }; 
 
@@ -150,28 +123,4 @@ function getDate(age) {
     dateAgo.setFullYear(yearAgo, now.getMonth(), now.getDate()); 
 
     return dateAgo; 
-}
-
-function getAllUsersExceptOne(userId) {
-    return User.find({})
-        .where('_id')
-        .ne(userId); 
-}
-
-async function getPagesCount(usersPerPageCount) { 
-    const allUsersCount = await User.find({}).countDocuments(); 
-    const pagesCount = Math.ceil(allUsersCount / usersPerPageCount); 
-
-    return pagesCount; 
-} 
-
-function getPagesList(pagesCount) { 
-    let list = []; 
-
-    for (let i = 0; i < pagesCount; i++) {
-        list.push(i + 1); 
-    } 
-
-    return list; 
-    
 }
