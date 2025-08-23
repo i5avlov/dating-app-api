@@ -2,7 +2,10 @@ const validator = require('express-validator');
 
 const validation = () => { 
     return [
-        validator.body('username') 
+        validator.body('firstName') 
+            .trim() 
+            .isLength({ min: 5 }), 
+        validator.body('lastName') 
             .trim() 
             .isLength({ min: 5 }), 
         validator.body('email') 

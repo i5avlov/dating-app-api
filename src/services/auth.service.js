@@ -8,7 +8,7 @@ const userUtils = require('../utils/user.utils');
 module.exports = {
     register: async (registerData) => { 
         const { 
-            username, email, imageUrl, description, dateOfBirth, gender, city, password, repeatPassword 
+            firstName, lastName, email, imageUrl, description, interests, lookingFor, dateOfBirth, gender, city, password 
         } = registerData; 
 
         // User exists 
@@ -25,7 +25,7 @@ module.exports = {
         const hashedPassword = await bcrypt.hash(password, PASSWORD.HASH_ROUNDS); 
 
         const user = await User.create({ 
-            username, email, imageUrl, description, dateOfBirth, gender, city, password: hashedPassword 
+            firstName, lastName, email, imageUrl, description, interests, lookingFor, dateOfBirth, gender, city, password: hashedPassword 
         }); 
 
         // Generating authentication  token
