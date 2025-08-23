@@ -22,9 +22,12 @@ module.exports = {
 
                 next(); 
             } catch (err) { 
+                console.log(err); 
+
                 // Token not valid 
-                res.clearCookie(TOKEN.AUTH_COOKIE_NAME); 
-                res.redirect('/auth/login'); 
+                res
+                    .status(401)
+                    .end('Authorization failed'); 
             }
 
         };  
