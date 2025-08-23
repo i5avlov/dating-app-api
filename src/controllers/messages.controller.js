@@ -12,16 +12,15 @@ messagesController
             return res
                 .status(401)
                 .send('You are trying to send message to yourself'); 
-        }
+        } 
 
-        const currentUserData = await usersService.getById(currentUserId);
-        const otherUserData = await usersService.getById(otherUserId); 
-
-        // console.log(otherUserData.age); 
+        const otherUserData = await usersService.getById(otherUserId)
+            .select('firstName lastName imageUrl dateOfBirth city'); 
 
         await messagesService.updateReadDate(currentUserId, otherUserId); 
-        const messagesData = await messagesService.getConversation(currentUserId, otherUserId)
-            .populate('sender receiver'); 
+        const messagesData = await messagesService.getConversation(currentUserId, otherUserId) 
+            .select('content sendDate sender') 
+            .populate('sender', '_id firstName lastName imageUrl'); 
 
         res.render('messages/conversation', { currentUserData, otherUserData, messagesData }); 
     }) 
