@@ -1,5 +1,4 @@
-const { TOKEN } = require("../constants/security.constants"); 
-const jwt = require('jsonwebtoken'); 
+const userUtils = require('../utils/user.utils'); 
 
 module.exports = { 
     auth: () => { 
@@ -13,7 +12,7 @@ module.exports = {
 
             try { 
                 // Token valid 
-                const user = jwt.verify(token, TOKEN.SECRET_KEY); 
+                const user = userUtils.verifyToken(tokenCode); 
 
                 req.user = user; 
                 res.locals.user = user; 
