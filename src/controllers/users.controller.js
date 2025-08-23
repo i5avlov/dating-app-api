@@ -9,10 +9,9 @@ const errorUtils = require('../utils/error.utils');
 usersController 
     .get('/', async (req, res) => { 
         const userId = req.user?.id; 
-        let query = req.query;  
-        const { pageNumber, usersPerPageCount, ...filter } = req.query; 
+        const query = req.query;  
 
-        let paginationData = await usersService.getPaginated(userId, query); 
+        const paginationData = await usersService.getPaginated(userId, query); 
 
         res.json(paginationData); 
     }); 
