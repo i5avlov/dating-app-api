@@ -41,11 +41,22 @@ module.exports = {
         
     }, 
 
-    getProfile: (userId) => { 
-        return User
+    getProfile: async (userId) => { 
+        const user = await User
             .findById(userId) 
             .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city likesUsers'); 
 
+        return { 
+            id: user._id, 
+            userName: user.userName, 
+            description: user.description, 
+            imageUrl: user.imageUrl, 
+            interests: user.interests, 
+            lookingFor: user.lookingFor, 
+            age: user.age, 
+            gender: user.gender, 
+            city: user.city 
+        }; 
     }, 
 
     getUserIdByEmail: async (email) => { 
@@ -66,6 +77,9 @@ module.exports = {
     }, 
 
     getById: (userId) => { 
+        if (userId === undefined) { 
+            throw new Error('No user id provided'); 
+        } 
         return User.findById(userId); 
     }, 
 
