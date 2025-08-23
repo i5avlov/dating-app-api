@@ -22,7 +22,7 @@ messagesController
             .select('content sendDate sender') 
             .populate('sender', '_id firstName lastName imageUrl'); 
 
-        res.render('messages/conversation', { currentUserData, otherUserData, messagesData }); 
+        res.json({ messages: messagesData, partnerData: otherUserData }); 
     }) 
     .post('/users/:userId/conversation', guards.isAuth(), async (req, res) => { 
         const sourceUserId = req.user.id; 
