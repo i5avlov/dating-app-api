@@ -10,6 +10,9 @@ module.exports = {
                 return next(); 
             } 
 
+            // Removes 'Bearer' from header token string 
+            const tokenCode = token.split(' ').at(1); 
+
             try { 
                 // Token valid 
                 const user = userUtils.verifyToken(tokenCode); 
