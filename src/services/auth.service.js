@@ -1,4 +1,4 @@
-const { TOKEN, PASSWORD } = require('../constants/security.constants'); 
+const { PASSWORD } = require('../constants/security.constants'); 
 const ValidationError = require('../errors/ValidationError');
 const User = require('../models/User'); 
 const bcrypt = require('bcrypt'); 
@@ -16,11 +16,6 @@ module.exports = {
             throw new ValidationError('email', 'User exists'); 
         }
 
-        // Passwords do not match 
-        if (password !== repeatPassword) { 
-            throw new ValidationError('passwords', 'Passwords do not match');  
-        } 
-
         // Hashing password 
         const hashedPassword = await bcrypt.hash(password, PASSWORD.HASH_ROUNDS); 
 
@@ -31,7 +26,11 @@ module.exports = {
         // Generating authentication  token
         const token = userUtils.generateToken(user); 
 
-        return token; 
+        return { 
+            id: user._id, 
+            userName: user.userName, 
+            token
+        }; 
 
     }, 
 
@@ -51,6 +50,10 @@ module.exports = {
         // Generating authentication token 
         const token = userUtils.generateToken(user); 
 
-        return token; 
+        return { 
+            id: user._id, 
+            userName: user.userName, 
+            token: token 
+        }; 
     }
 }; 
