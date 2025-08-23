@@ -50,7 +50,6 @@ messagesController
     }) 
     .post('/', guards.isAuth(), async (req, res) => { 
         let { messagesToGet, messagesPerPageCount } = req.body; 
-        // let messagesData = await messagesService.getPaginated(1, messagesPerPageCount); 
 
         res.redirect(`/messages?messagesToGet=${messagesToGet}&pageNumber=1&messagesPerPageCount=${messagesPerPageCount}`); 
     }); 
