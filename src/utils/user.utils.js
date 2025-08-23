@@ -28,5 +28,33 @@ module.exports = {
         const user = jwt.verify(token, TOKEN.SECRET_KEY); 
         return user; 
 
+    }, 
+
+    mapUser: (user = {}) => { 
+        // User props to keep when set 
+        const keys = [
+            'userName', 
+            'imageUrl', 
+            'description', 
+            'interests', 
+            'lookingFor', 
+            'age', 
+            'gender', 
+            'city'
+        ]; 
+
+        let mappedUser = {
+            id: user._id 
+        }; 
+
+        // Getting keys and setting mapped user keys
+        keys.forEach(key => { 
+            if (user[key] !== undefined) { 
+                mappedUser[key] = user[key]; 
+            }
+        });  
+
+        return mappedUser; 
+
     }
 }; 

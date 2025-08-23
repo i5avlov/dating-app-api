@@ -4,6 +4,7 @@ const { PAGINATION } = require('../constants/users.constants');
 const citiesService = require('./cities.service');
 const gendersService = require('./genders.service');
 const ValidationError = require('../errors/ValidationError'); 
+const userUtils = require('../utils/user.utils');
 
 module.exports = { 
     getAll: () => { 
@@ -12,14 +13,10 @@ module.exports = {
 
     getPaginated: async (userId, query) => { 
         let { pageNumber, usersPerPageCount, ...filter } = query; 
-        // Values are parsed when not undefined 
-        // and set to default when undefined 
-        pageNumber = pageNumber 
-            ? Number(pageNumber) 
-            : PAGINATION.PAGE_NUMBER; 
-        usersPerPageCount = usersPerPageCount 
-            ? Number(usersPerPageCount) 
-            : PAGINATION.USERS_PER_PAGE_COUNT; 
+
+        // Values are parsed when not undefined and set to default when undefined 
+        pageNumber = pageNumber ? Number(pageNumber) : PAGINATION.PAGE_NUMBER; 
+        usersPerPageCount = usersPerPageCount ? Number(usersPerPageCount) : PAGINATION.USERS_PER_PAGE_COUNT; 
 
         let usersQuery = filterUsers(filter)
             .select('_id firstName lastName description imageUrl dateOfBirth city gender'); 
@@ -35,7 +32,8 @@ module.exports = {
             usersCount = usersCount - 1; 
         }
 
-        const paginatedUsers = await pagination.getPaginated(usersQuery, usersCount, pageNumber, usersPerPageCount); 
+        const paginatedUsers = await pagination.getPaginated(usersQuery, usersCount, pageNumber, usersPerPageCount ); 
+        paginatedUsers.elements = paginatedUsers.elements.map(user => userUtils.mapUser(user)); 
 
         return paginatedUsers; 
         
@@ -44,19 +42,9 @@ module.exports = {
     getProfile: async (userId) => { 
         const user = await User
             .findById(userId) 
-            .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city likesUsers'); 
+            .select('_id firstName lastName description imageUrl interests lookingFor dateOfBirth gender city'); 
 
-        return { 
-            id: user._id, 
-            userName: user.userName, 
-            description: user.description, 
-            imageUrl: user.imageUrl, 
-            interests: user.interests, 
-            lookingFor: user.lookingFor, 
-            age: user.age, 
-            gender: user.gender, 
-            city: user.city 
-        }; 
+        return userUtils.mapUser(user); 
     }, 
 
     getUserIdByEmail: async (email) => { 
