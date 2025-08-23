@@ -5,10 +5,10 @@ const paginationUtils = require('../utils/pagination.utils');
 
 module.exports = { 
     add: (messageData, sourceUserId, targetUserId) => { 
-        const { message } = messageData; 
+        const { content } = messageData; 
 
         return Message.create({
-            content: message, 
+            content: content, 
             sendDate: Date.now(), 
             sender: sourceUserId, 
             receiver: targetUserId 
