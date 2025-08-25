@@ -25,12 +25,8 @@ module.exports = {
 
         // Generating authentication  token
         const token = userUtils.generateToken(user); 
-
-        return { 
-            id: user._id, 
-            userName: user.userName, 
-            token
-        }; 
+        // Creates response object 
+        return userUtils.getResponse(user, token); 
 
     }, 
 
@@ -49,11 +45,7 @@ module.exports = {
 
         // Generating authentication token 
         const token = userUtils.generateToken(user); 
-
-        return { 
-            id: user._id, 
-            userName: user.userName, 
-            token: token 
-        }; 
+        // Creates response object 
+        return userUtils.getResponse(user, token); 
     }
 }; 
