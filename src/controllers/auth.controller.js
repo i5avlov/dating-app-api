@@ -23,7 +23,9 @@ authController
             res.json(userAuth); 
         } catch (err) { 
             console.log(err); 
-            res.send(401).end('Register failed'); 
+            res
+                .status(401)
+                .json({ message: 'Register failed', error: err }); 
         } 
         
     }); 
@@ -43,7 +45,9 @@ authController
             res.json(userAuth); 
         } catch (err) { 
             console.log(err); 
-            res.send(401).end('Login failed'); 
+            res
+                .status(401)
+                .json({ message: 'Login failed', error: err }); 
         } 
         
     }); 
