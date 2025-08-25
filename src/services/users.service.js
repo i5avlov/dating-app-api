@@ -52,6 +52,13 @@ module.exports = {
         return user._id; 
     }, 
 
+    getConversationPartnerById: async (partnerId) => { 
+        const partnerUser = await User.findById(partnerId)
+            .select('firstName lastName imageUrl dateOfBirth city'); 
+
+        return userUtils.mapUser(partnerUser); 
+    }, 
+
     toggleLike: async (currentUserId, otherUserId) => { 
         const user = await User.findById(currentUserId); 
         
