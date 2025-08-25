@@ -17,6 +17,7 @@ module.exports = {
                 // Token valid 
                 const user = userUtils.verifyToken(tokenCode); 
 
+                // Attaches user data to request 
                 req.user = user; 
 
                 next(); 
@@ -26,7 +27,7 @@ module.exports = {
                 // Token not valid 
                 res
                     .status(401)
-                    .end('Authorization failed'); 
+                    .send({ message: 'Authorization failed' }); 
             }
 
         };  
