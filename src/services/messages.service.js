@@ -28,7 +28,7 @@ module.exports = {
 
     }, 
 
-    getMessages: async (messagesToGet, userId, pageNumberValue, messagesPerPageCountValue) => { 
+    getPaginated: async (messagesToGet, userId, pageNumberValue, messagesPerPageCountValue) => { 
         // Values are parsed when not undefined 
         // and set to default when undefined 
         const pageNumber = pageNumberValue 
