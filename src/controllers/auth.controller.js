@@ -20,12 +20,14 @@ authController
             } 
 
             const userAuth = await authService.register(registerData); 
-            res.json(userAuth); 
+            res
+                .status(201)
+                .json(userAuth); 
         } catch (err) { 
             console.log(err); 
             res
                 .status(401)
-                .json({ message: 'Register failed', error: err }); 
+                .json({ error: err }); 
         } 
         
     }); 
@@ -42,19 +44,23 @@ authController
             } 
 
             const userAuth = await authService.login(loginData); 
-            res.json(userAuth); 
+            res
+                .status(201)
+                .json(userAuth); 
         } catch (err) { 
             console.log(err); 
             res
                 .status(401)
-                .json({ message: 'Login failed', error: err }); 
+                .json({ error: err }); 
         } 
         
     }); 
 
 authController
     .post('/logout', guards.isAuth(), (req, res) => { 
-        res.json({ ok: true }); 
+        res
+            .status(200)
+            .json({ ok: true }); 
     });
 
 module.exports = authController; 
