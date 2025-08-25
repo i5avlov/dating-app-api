@@ -15,8 +15,7 @@ module.exports = {
     generateToken: (user) => { 
         const payload = {
             id: user._id, 
-            userName: user.userName, 
-            photoUrl: user.imageUrl 
+            email: user.email 
         }; 
     
         const token = jwt.sign(payload, TOKEN.SECRET_KEY); 
