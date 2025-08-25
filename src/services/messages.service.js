@@ -2,6 +2,7 @@ const { PAGINATION } = require('../constants/messages.constants');
 const messagesController = require('../controllers/messages.controller');
 const Message = require('../models/Message'); 
 const paginationUtils = require('../utils/pagination.utils');
+const userUtils = require('../utils/user.utils');
 
 module.exports = { 
     add: (messageData, sourceUserId, targetUserId) => { 
@@ -39,11 +40,15 @@ module.exports = {
             : PAGINATION.MESSAGES_PER_PAGE_COUNT; 
 
         let messages = queryMessagesToGet(messagesToGet, userId) 
+            .populate('sender receiver', '_id firstName lastName imageUrl') 
             .sort({ sendDate: -1 }); 
-
         const messagesCount = await queryMessagesToGet(messagesToGet, userId)
             .countDocuments(); 
-        const paginatedMessages = paginationUtils.getPaginated(messages, messagesCount, pageNumber, messagesPerPageCount); 
+        const paginatedMessages = await paginationUtils.getPaginated(messages, messagesCount, pageNumber, messagesPerPageCount); 
+        paginatedMessages.elements.forEach(message => {
+            message.sender = userUtils.mapUser(message.sender); 
+            message.receiver = userUtils.mapUser(message.receiver); 
+        }); 
 
         return paginatedMessages; 
 
@@ -57,9 +62,17 @@ module.exports = {
 
     }, 
 
-    getConversation: (currentUserId, otherUserId) => { 
-        const messages = queryConversation(currentUserId, otherUserId); 
-        return messages.sort({ sendDate: -1 });  
+    getConversation: async (currentUserId, otherUserId) => { 
+        const messages = await queryConversation(currentUserId, otherUserId) 
+            .select('content sendDate sender') 
+            .populate('sender', '_id firstName lastName imageUrl')
+            .sort({ sendDate: -1 });  
+
+        messages.forEach(message => {
+            message.sender = userUtils.mapUser(message.sender); 
+        }); 
+
+        return messages; 
     }, 
 
     updateReadDate: (currentUserId, otherUserId) => { 
@@ -96,7 +109,7 @@ function queryMessagesToGet(messagesToGet, userId) {
         messages = messages.where({ sender: userId }); 
     } 
 
-    if (messagesToGet === 'received') { 
+    if (!messagesToGet || messagesToGet === 'received') { 
         messages = messages.where({ receiver: userId }); 
     } 
 

@@ -6,23 +6,19 @@ const usersService = require('../services/users.service');
 messagesController
     .get('/users/:userId/conversation', guards.isAuth(), async (req, res) => { 
         const currentUserId = req.user.id; 
-        const otherUserId = req.params.userId; 
+        const partnerUserId = req.params.userId; 
 
-        if (currentUserId === otherUserId) { 
+        if (currentUserId === partnerUserId) { 
             return res
                 .status(401)
-                .send('You are trying to send message to yourself'); 
+                .json({ message: 'You are trying to send message to yourself' }); 
         } 
 
-        const otherUserData = await usersService.getById(otherUserId)
-            .select('firstName lastName imageUrl dateOfBirth city'); 
+        const partnerData = await usersService.getConversationPartnerById(partnerUserId); 
+        await messagesService.updateReadDate(currentUserId, partnerUserId); 
+        const messages = await messagesService.getConversation(currentUserId, partnerUserId);  
 
-        await messagesService.updateReadDate(currentUserId, otherUserId); 
-        const messagesData = await messagesService.getConversation(currentUserId, otherUserId) 
-            .select('content sendDate sender') 
-            .populate('sender', '_id firstName lastName imageUrl'); 
-
-        res.json({ messages: messagesData, partnerData: otherUserData }); 
+        res.json({ messages, partnerData }); 
     }) 
     .post('/users/:userId/conversation', guards.isAuth(), async (req, res) => { 
         const sourceUserId = req.user.id; 
@@ -40,13 +36,9 @@ messagesController
         const { messagesToGet, pageNumber, messagesPerPageCount } = req.query; 
         const currentUserId = req.user.id; 
 
-        const currentUserData = await usersService.getById(currentUserId).lean(); 
-        const messagesData = await messagesService.getMessages(messagesToGet, currentUserId, pageNumber, messagesPerPageCount); 
-        messagesData.onPageElements = await messagesData.onPageElements
-            .populate('sender receiver')
-            .lean(); 
+        const messagesData = await messagesService.getPaginated(messagesToGet, currentUserId, pageNumber, messagesPerPageCount); 
 
-        res.render('messages/index', { currentUserData, messagesData, messagesToGet }); 
+        res.json(messagesData); 
     }) 
     .post('/', guards.isAuth(), async (req, res) => { 
         let { messagesToGet, messagesPerPageCount } = req.body; 
