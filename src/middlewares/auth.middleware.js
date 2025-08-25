@@ -18,7 +18,6 @@ module.exports = {
                 const user = userUtils.verifyToken(tokenCode); 
 
                 req.user = user; 
-                res.locals.user = user; 
 
                 next(); 
             } catch (err) { 
