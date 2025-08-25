@@ -11,6 +11,15 @@ module.exports = {
     getUserByEmail: (email) => {
         return User.findOne({ email: email }); 
     },  
+
+    getResponse: (user, token) => { 
+        return { 
+            id: user._id, 
+            userName: user.userName, 
+            imageUrl: user.imageUrl, 
+            token
+        }; 
+    }, 
     
     generateToken: (user) => { 
         const payload = {
