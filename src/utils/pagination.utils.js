@@ -17,8 +17,7 @@ module.exports = {
             elements, 
             pageNumber, 
             perPageCount, 
-            pagesCount, 
-            perPageOptions: PAGINATION.USERS_PER_PAGE_OPTIONS 
+            pagesCount 
         }; 
     }, 
 
